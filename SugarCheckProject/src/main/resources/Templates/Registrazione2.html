@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+     <link rel="stylesheet" href="/css/GRAPHIC1.css" />
+    <title>Registrazione</title>
+  </head>
+  <body>
+    <header>
+        <h1 class = "r"> REGISTRAZIONE </h1>
+        <div ><a  class="logo" href="SugarCheckHTML">SugarCheck</a></div>
+        <div class="input-field">
+            <div class="input-wrapper">
+                <input type="text" required spellcheck="false" id="mail" />
+                <label for="mail">INSERISCI LA TUA MAIL</label>
+            </div>
+            <div class="input-wrapper">
+                <input type="password" required spellcheck="false" id="pass" />
+                <label for="pass">INSERISCI UNA PASSWORD</label>
+            </div>
+             <div class="input-wrapper">
+                    <input type="text" id="carbo" name="carbo" required spellcheck="false" />
+                <label for="carbo">RAPPORTO CARBOIDRATI-INSULINA</label>
+                <span id="error" class="error-message"></span>
+            </div>
+            <button type="button" onclick="next()" class="start">REGISTRATI</button>
+            <button type="button" onclick="goBack()" class="start1">INDIETRO</button>
+            
+            <script>
+                // Funzione per gestire il click sul pulsante "INDIETRO"
+                function goBack() {
+                    // Reindirizza l'utente alla pagina principale (Registrazione.html)
+                    window.location.href = 'registrazione';
+                }
+            
+                // Funzione per gestire il click sul pulsante "REGISTRATI"
+                function next() {
+                    var mailInput = document.getElementById('mail');
+                    var passInput = document.getElementById('pass');
+                    var carboInput = document.getElementById('carbo');
+            
+                    var mail = mailInput.value.trim();
+                    var pass = passInput.value.trim();
+                    var carbo = carboInput.value.trim();
+            
+                    // Verifica se tutti i campi obbligatori sono stati compilati
+                    if (mail === '' || pass === '' || carbo === '') {
+                        document.getElementById('error').textContent = 'Inserisci tutti i campi obbligatori.';
+                        return; // Esce dalla funzione senza proseguire
+                    }
+            
+                    // Se tutti i campi sono compilati correttamente, procedi con il reindirizzamento
+                    document.getElementById('error').textContent = ''; // Pulisce eventuali messaggi di errore precedenti
+                    window.location.href = 'paginasuccessiva.html';
+                }
+            </script>

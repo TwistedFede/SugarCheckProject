@@ -1,0 +1,205 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Open Sans", sans-serif;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Impedisce lo scrolling della pagina */
+}
+
+body {
+  height: 100vh;
+  background-color: black;
+  background-image: url("/images/Salute.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+}
+
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.5rem;
+  padding-left: 0;
+}
+/*CAMBIO COLORE QUANDO CI PASAS SOPRA*/
+.logo:hover {
+  color: #de3964;
+}
+
+.logo {
+  font-size: 32px;
+  position: relative;
+  top: 15px;
+  left: 80px;
+}
+header {
+  position: relative;
+  padding: 0 2rem;
+}
+
+/*TASTO LOGIN*/
+.navbar .toggle_btnlogin {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+  padding-left: 200px;
+}
+/*TASTO SIGNUP*/
+.navbar .toggle_btnsignup {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+  padding-left: 200px;
+}
+/*TASTO LOGIN*/
+.action_btnlogin {
+  background-color: #de3964;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: scale 0.2 ease;
+  position: relative;
+  left: 1600px;
+  bottom: 20px;
+}
+/*TASTO SIGNUP*/
+.action_btnsignup {
+  background-color: #de3964;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: scale 0.2 ease;
+  position: relative;
+  left: 1700px;
+  bottom: 44px;
+}
+
+/*TASTO START*/
+.start {
+  color: white;
+  font-size: 22px;
+  font-family: "Readex Pro", sans-serif;
+  padding: 0.5em 1em;
+  margin: 0.25em;
+  border-radius: 1em;
+  border: none;
+  outline: none;
+  background: #de3964;
+  cursor: pointer;
+  position: relative;
+  top: 350px;
+  left: 745px;
+}
+.start:hover {
+  scale: 1.05;
+  color: #fff;
+}
+.foto1 {
+  z-index: 1;
+  position: relative;
+  top: 570px;
+  left: 300px;
+  width: 100px;
+  height: auto;
+}
+.foto2 {
+  position: relative;
+  top: 570px;
+  left: 783px;
+  width: 100px;
+  height: auto;
+}
+.foto3 {
+  position: relative;
+  top: 570px;
+  left: 1269px;
+  width: 100px;
+  height: auto;
+}
+.scritta1 {
+  color: white;
+  position: relative;
+  top: 600px;
+  left: 215px;
+}
+.scritta2 {
+  color: white;
+  position: relative;
+  top: 550px;
+  left: 800px;
+}
+.scritta3 {
+  color: white;
+  position: relative;
+  top: 480px;
+  left: 1450px;
+}
+.grassetto1 {
+  color: white;
+  position: relative;
+  top: 595px;
+  left: -60px;
+  text-shadow: 0.5px 0.5px 0 black,
+    /* Ombra in basso a destra */ -0.5px -0.5px 0 black,
+    /* Ombra in alto a sinistra */ -0.5px 0.5px 0 black,
+    /* Ombra in basso a sinistra */ 0.5px -0.5px 0 black; /* Ombra in alto a destra */
+}
+.grassetto2 {
+  color: white;
+  position: relative;
+  top: 595px;
+  left: 330px;
+  text-shadow: 1px 1px 0 black, /* Ombra in basso a destra */ -1px -1px 0 black,
+    /* Ombra in alto a sinistra */ -1px 1px 0 black,
+    /* Ombra in basso a sinistra */ 1px -1px 0 black; /* Ombra in alto a destra */
+}
+.grassetto3 {
+  color: white;
+  position: relative;
+  top: 595px;
+  left: 745px;
+  text-shadow: 1px 1px 0 black, /* Ombra in basso a destra */ -1px -1px 0 black,
+    /* Ombra in alto a sinistra */ -1px 1px 0 black,
+    /* Ombra in basso a sinistra */ 1px -1px 0 black; /* Ombra in alto a destra */
+}
+.action_btn:active {
+  scale: 0.95;
+}
+
+/* HERO */
+section#hero {
+  height: calc(0vh - 0px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  top: 200px;
+  left: 600px;
+  color: #fffeef;
+  text-shadow: 1px 1px 0 black, 1px -1px 0 black, 1px 1px 0 black,
+    1px 1px 0 black;
+}
+#hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}

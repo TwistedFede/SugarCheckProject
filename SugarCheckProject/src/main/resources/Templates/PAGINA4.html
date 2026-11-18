@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.1/css/bulma.min.css"
+    />
+    <link rel="stylesheet" href="/css/GHAPHICS4.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Risultati</title>
+  </head>
+  <body>
+    <header>
+      <div><a class="logo" href="#">SugarCheck</a></div>
+      <a href="ciao" class="action_btnlogin">Login</a>
+      <div class="toggle_btnlogin"></div>
+      <a href="#" class="action_btnsignup">Registrati</a>
+      <div class="toggle_btnsignup"></div>
+    </div>
+    </header>
+    <p class="daje">Buon Appetito!</p>
+    <p class="roma">Devi assumere 34 unita' di insulina</p>
+    <p class="DAJE">Il tuo pasto e' composto da 345 calorie</p>
+    <p class="AO">Composizione nutrionale totale</p>
+    <div class="spostare">
+        <canvas id="myPieChart"></canvas>
+    </div>
+    <button class="finito" type="button">Torna alla Homepage</button>
+  </body>
+  <script>
+    // Definisci le variabili di dati
+    const labels = ['Carboidrati', 'Proteine', 'Grassi', 'Sale'];
+    const data = [50, 19, 3, 5];
+
+    // Configura il grafico
+    const config = {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Totale grammi',
+                data: data,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            // Personalizza il colore del testo
+                            color: 'white',  // Nero con opacità 0.8
+                            // Personalizza il font
+                            font: {
+                                size: 14, // Dimensione del font
+                                family: "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif",
+                                style: 'italic' // Stile del font (italic, oblique, normal)
+                            }
+                        }
+                    },
+                    tooltip: {
+                        bodyFont: {
+                            size: 12, // Dimensione del font del tooltip
+                            family: "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif",
+                            style: 'normal'
+                        },
+                        titleFont: {
+                            size: 14, // Dimensione del font del titolo del tooltip
+                            family: "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif",
+                            style: 'bold'
+                        },
+                        titleColor: 'white', // Colore del testo del titolo del tooltip
+                        bodyColor: 'white' // Colore del testo del corpo del tooltip
+                    }
+                }
+            }
+        };
+
+    // Crea il grafico
+    window.onload = function() {
+        const ctx = document.getElementById('myPieChart').getContext('2d');
+        new Chart(ctx, config);
+    };
+</script>
+</body>
+</html>

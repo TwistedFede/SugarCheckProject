@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="stylesheet" href="/css/GRAPHIC1.css" />
+    <title>Registrazione</title>
+  </head>
+  <body>
+    <header>
+        <h1 class = "r"> REGISTRAZIONE </h1>
+        <div ><a  class="logo" href="SugarCheckHTML">SugarCheck</a></div>
+        <div class="input-field">
+            <div class="input-wrapper">
+                <input type="text" required spellcheck="false" id="nome" />
+                <label for="nome">INSERISCI IL TUO NOME</label>
+            </div>
+            <div class="input-wrapper">
+                <input type="text" required spellcheck="false" id="cognome" />
+                <label for="cognome">INSERISCI IL TUO COGNOME</label>
+            </div>
+             <div class="input-wrapper">
+                    <input type="text" id="etaInput" name="eta" required spellcheck="false" />
+                <label for="data-nascita">INSERISCI LA TUA ETA'</label>
+                <span id="error" class="error-message"></span>
+            </div>
+            <button onclick="submitAge()" class="start3">AVANTI</button>
+            <script>
+            // Funzione per gestire il click sul pulsante Avanti
+            function submitAge() {
+                var nomeInput = document.getElementById('nome');
+                var cognomeInput = document.getElementById('cognome');
+                var ageInput = document.getElementById('etaInput');
+        
+                var nome = nomeInput.value.trim();
+                var cognome = cognomeInput.value.trim();
+                var age = ageInput.value.trim();
+        
+                // Verifica se tutti i campi obbligatori sono stati compilati
+                if (nome === '' || cognome === '' || age === '') {
+                    document.getElementById('error').textContent = 'Inserisci tutti i campi obbligatori.';
+                    return; // Esce dalla funzione senza proseguire
+                }
+        
+                // Verifica se l'input per l'età contiene solo numeri
+                if (!/^\d+$/.test(age)) {
+                    document.getElementById('error').textContent = 'Inserisci solo numeri per l\'età.';
+                } else {
+                    document.getElementById('error').textContent = ''; // Resetta il messaggio di errore se è stato mostrato in precedenza
+        
+                    // Converte l'età in un numero intero
+                    var ageNumber = parseInt(age, 10);
+        
+                    // Verifica se l'età è valida (ad esempio, maggiore di 0 e minore o uguale a 150)
+                    if (ageNumber > 0 && ageNumber <= 150) {
+                        // Se l'età è valida, reindirizza l'utente alla pagina successiva
+                        window.location.href = 'registrazione2';
+                    } else {
+                        // Altrimenti, mostra un messaggio di errore
+                        document.getElementById('error').textContent = 'Inserisci un\'età valida (da 1 a 150 anni).';
+                    }
+                }
+            }
+        </script>

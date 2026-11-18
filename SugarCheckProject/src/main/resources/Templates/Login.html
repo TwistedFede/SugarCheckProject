@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="stylesheet" href="/css/GRAPHIC1.css" />
+    <title>Registrazione</title>
+  </head>
+  <body>
+    <header>
+        <h1> LOGIN </h1>
+        <div ><a  class="logo" href="SugarCheckHTML">SugarCheck</a></div>
+        <div class="input-field">
+			<form action="/api/v1/login" method="post">
+            <div class="input-wrapper">
+                <input type="email" required spellcheck="false" name="email" id="nome" />
+                <label for="cognome">Inserisci la tua email</label>
+            </div>
+             <div class="input-wrapper">
+                    <input type="password" id="pass" name="password" required spellcheck="false" />
+                <label for="pass">Inserisci la tua password</label>
+                <span id="error" class="error-message"></span>
+            </div>
+                    <button type="submit" class="start4">LOGIN</button>
+					</form>.
+					</div>
+					<script>
+        function saveEmail() {
+            const email = document.getElementById('email').value;
+            localStorage.setItem('email', email);  // Utilizza localStorage per conservare l'email
+        }
+
+        // Controlla se l'utente è loggato
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const email = localStorage.getItem('email');
+            if (email) {
+                window.location.href = 'dashboard.html'; // Reindirizza alla dashboard se l'utente è già loggato
+            }
+        });
+    </script>
+             </body>
+       </html>      

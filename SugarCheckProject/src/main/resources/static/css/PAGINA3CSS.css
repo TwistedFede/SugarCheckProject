@@ -1,0 +1,192 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Impedisce lo scrolling della pagina */
+}
+body {
+  min-height: 100vh;
+  background-color: black;
+  background-image: url("/images/Salute.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.logo {
+  color: white;
+  font-size: 3em;
+  position: relative;
+  top: 15px;
+  left: 112px;
+}
+.logo:hover {
+  color: #de3964;
+}
+/*TASTO LOGIN*/
+.navbar .toggle_btnlogin {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+  padding-left: 200px;
+}
+/*TASTO SIGNUP*/
+.navbar .toggle_btnsignup {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+  padding-left: 200px;
+}
+/*TASTO LOGIN*/
+.action_btnlogin {
+  background-color: #de3964;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: scale 0.2 ease;
+  position: relative;
+  left: 1600px;
+  bottom: 20px;
+}
+/*TASTO SIGNUP*/
+.action_btnsignup {
+  background-color: #de3964;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: scale 0.2 ease;
+  position: relative;
+  left: 1700px;
+  bottom: 44px;
+  font-family: "Poppins";
+}
+/*inserisci grammi*/
+.grammi {
+  position: relative;
+  top: 215px;
+  left: 830px;
+}
+.grammi input {
+  width: 200px;
+  height: 60px;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 15px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  font-family: "Poppins";
+}
+.grammi label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 19px;
+  pointer-events: none;
+  transition: 0.3s;
+  font-family: "Poppins";
+}
+.grammi:focus {
+  border: 2px solid #de3964;
+}
+.grammi:focus ~ label,
+.grammi:valid ~ label {
+  top: 0;
+  left: 15px;
+  font-size: 16px;
+  padding: 0 2px;
+  border-radius: 5px;
+  background: #de3964;
+}
+/*TASTO INSERIRE*/
+.input-field {
+  position: relative;
+  top: 80px;
+  left: 760px;
+}
+.input-field input {
+  width: 350px;
+  height: 60px;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 15px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  font-family: "Poppins";
+}
+.input-field label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 19px;
+  pointer-events: none;
+  transition: 0.3s;
+  font-family: "Poppins";
+}
+input:focus {
+  border: 2px solid #de3964;
+}
+input:focus ~ label,
+input:valid ~ label {
+  top: 0;
+  left: 15px;
+  font-size: 16px;
+  padding: 0 2px;
+  border-radius: 5px;
+  background: #de3964;
+}
+.p1 {
+  position: relative;
+  color: white;
+  font-size: 30px;
+  top: 140px;
+  left: 670px;
+}
+.p2 {
+  position: relative;
+  color: white;
+  font-size: 30px;
+  top: 250px;
+  left: 700px;
+}
+.desc1 {
+  position: relative;
+  color: white;
+  font-size: 20px;
+  top: 140px;
+  left: 655px;
+}
+.desc2 {
+  position: relative;
+  color: white;
+  font-size: 20px;
+  top: 260px;
+  left: 600px;
+}
+
+	

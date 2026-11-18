@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
+  }
+  body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden; /* Impedisce lo scrolling della pagina */
+  }
+  body {
+    height: 100vh;
+    background-color: black;
+    background-image: url("/images/Salute.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+  }
+  li {
+    list-style: none;
+  }
+  a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.5rem;
+    padding-left: 0;
+  }
+  h1 {
+    font-family: "Poppins", sans-serif; /* Assicurati di specificare un fallback font */
+    color: white;
+    text-align: center; /* Per centrare il testo all'interno dell'elemento */
+    position: absolute; /* Posiziona l'elemento in base al contenitore */
+    top: 270px; /* Posiziona l'elemento a metà dell'altezza del contenitore */
+    left: 930px; /* Posiziona l'elemento a metà della larghezza del contenitore */
+    transform: translate(-50%, -50%); /* Sposta l'elemento di -50% della propria larghezza e altezza per centrarlo */
+    margin: 0; /* Rimuove eventuali margini predefiniti */
+}
+.r{
+   
+        font-family: "Poppins", sans-serif; /* Assicurati di specificare un fallback font */
+        color: white;
+        text-align: center; /* Per centrare il testo all'interno dell'elemento */
+        position: absolute; /* Posiziona l'elemento in base al contenitore */
+        top: 270px; /* Posiziona l'elemento a metà dell'altezza del contenitore */
+        left: 940px; /* Posiziona l'elemento a metà della larghezza del contenitore */
+        transform: translate(-50%, -50%); /* Sposta l'elemento di -50% della propria larghezza e altezza per centrarlo */
+        margin: 0; /* Rimuove eventuali margini predefiniti */
+    
+}
+/*CAMBIO COLORE QUANDO CI PASAS SOPRA*/
+h1:hover {
+    color: #de3964;
+  }
+
+  
+  /*CAMBIO COLORE QUANDO CI PASAS SOPRA*/
+.logo:hover {
+    color: #de3964;
+  }
+  
+  .logo {
+    font-size: 32px;
+    position: relative;
+    top: 21px;
+    left: 80px;
+  }
+  header {
+    position: relative;
+    padding: 0 2rem;
+  }  
+  .input-field {
+    position: relative;
+    top: 300px;
+    left: 750px;
+  }
+  
+  .input-wrapper {
+    margin-bottom: 40px; /* Spazio tra i campi */
+    position: relative;
+    left: -10px; /* Sposta l'intero contenuto di 10px più a sinistra */
+
+  }
+  
+  /*Stile per gli elementi input */
+  .input-wrapper input {
+    width: 350px;
+    height: 60px;
+    border-radius: 6px;
+    font-size: 18px;
+    padding: 0 15px;
+    border: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+    outline: none;
+    font-family: "Poppins";
+  }
+  
+  /* Stile per gli elementi label */
+  .input-wrapper label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 19px;
+    pointer-events: none;
+    transition: 0.3s;
+    font-family: "Poppins";
+  }
+  
+  .input-wrapper input:focus {
+    border: 2px solid #de3964;
+  }
+  
+  .input-wrapper input:focus ~ label,
+  .input-wrapper input:valid ~ label {
+    top: 0;
+    left: 15px;
+    font-size: 16px;
+    padding: 0 2px;
+    border-radius: 5px;
+    background: #de3964;
+  }
+.helper-text{
+    color:white;
+}
+
+    .error-message {
+        color: white; /* Colore rosso per il messaggio di errore */
+        font-size: 20px; /* Dimensione del testo del messaggio di errore */
+        font-family: "Arial", sans-serif; /* Font del testo del messaggio di errore */
+        margin-top: 5px; /* Spazio superiore del messaggio di errore */
+    }
+    /* TASTO REGISTRATI */
+    .start {
+        position: absolute;
+        top: 280px;
+        left: 230px; /* Spostamento orizzontale */
+        color: black;
+        font-size: 0.9rem;
+        font-family: "Poppins";
+        padding: 0.5em 1em;
+        margin: 0.25em;
+        border-radius: 1em;
+        border: none;
+        outline: none;
+        background: white;
+        cursor: pointer;
+      }
+    
+      .start:hover {
+        transform: scale(1.05);
+        color: #de3964;
+      }
+      /* TASTO INDIETRO */
+      .start1 {
+        position: absolute;
+        top: 280px;
+        left: -18px; /* Spostamento orizzontale */
+        color: black;
+        font-size: 0.9rem;
+        font-family: "Poppins";
+        padding: 0.5em 1em;
+        margin: 0.25em;
+        border-radius: 1em;
+        border: none;
+        outline: none;
+        background: white;
+        cursor: pointer;
+      }
+    
+      .start1:hover {
+        transform: scale(1.05);
+        color: #de3964;
+      }
+      /* TASTO AVANTI */
+      .start3 {
+        position: absolute;
+        top: 280px;
+        left: 260px; /* Spostamento orizzontale */
+        color: black;
+        font-size: 0.9rem;
+        font-family: "Poppins";
+        padding: 0.5em 1em;
+        margin: 0.25em;
+        border-radius: 1em;
+        border: none;
+        outline: none;
+        background: white;
+        cursor: pointer;
+      }
+
+      .start3:hover {
+        transform: scale(1.05);
+        color: #de3964;
+      }
+      /* TASTO LOGIN */
+      .start4 {
+        position: absolute;
+        top: 180px;
+        left: 270px; /* Spostamento orizzontale */
+        color: black;
+        font-size: 0.9rem;
+        font-family: "Poppins";
+        padding: 0.5em 1em;
+        margin: 0.25em;
+        border-radius: 1em;
+        border: none;
+        outline: none;
+        background: white;
+        cursor: pointer;
+      }
+
+      .start3:hover {
+        transform: scale(1.05);
+        color: #de3964;
+      }

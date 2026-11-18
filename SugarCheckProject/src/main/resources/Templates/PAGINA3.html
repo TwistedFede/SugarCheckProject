@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.1/css/bulma.min.css" />
+    <link rel="stylesheet" href="/css/PAGINA3CSS.css" />
+    <title>Glicemia</title>
+    <script>
+        window.onload = function() {
+            const listaa = localStorage.getItem('listaa');
+            if (listaa !== null) {
+                document.getElementById('totalCarbsOutput').textContent = `Carboidrati totali: ${listaa} g`;
+            }
+        };
+	
+    </script>
+</head>
+<body>
+<header>
+    <div><a class="logo" href="#">SugarCheck</a></div>
+    <a href="ciao" class="action_btnlogin">Login</a>
+    <div class="toggle_btnlogin"></div>
+    <a href="#" class="action_btnsignup">Registrati</a>
+    <div class="toggle_btnsignup"></div>
+    <p class="p1">
+        Inserisci il tuo rapporto carbo/insulina
+    </p>
+    <p class="desc1">
+        Ogni quanti carboidrati devi assumere un unita' di insulina?
+    </p>
+    <p class="p2">Inserisci la tua glicemia attuale</p>
+    <p class="desc2">
+        Questo dato ci serve ad applicare il fattore di sensibilità
+        all'insulina
+    </p>
+    <div class="input-field">
+        <input type="text" id="inputField" required spellcheck="false" />
+        <label>(gr)</label>
+    </div>
+    <div class="grammi">
+        <input type="text" id="grammiField" required spellcheck="false" />
+        <label>GLICEMIA</label>
+    </div>
+    <p id="totalCarbsOutput"></p> <!-- Qui verrà mostrato il valore dei carboidrati totali -->
+    <p id="totalGrassiOutput"></p> <!-- Qui verrà mostrato il valore dei grassi totali -->
+    <p id="totalSaleOutput"></p> <!-- Qui verrà mostrato il valore del sale totale -->
+    <p id="totalProteineOutput"></p> <!-- Qui verrà mostrato il valore delle proteine totali -->
+    <p id="totalCalorieOutput"></p> <!-- Qui verrà mostrato il valore delle calorie totali -->
+</header>
+</body>

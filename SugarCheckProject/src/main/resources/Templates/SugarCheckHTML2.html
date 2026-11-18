@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bulma@1.0.1/css/bulma.min.css"
+    />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBOVD591QIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/css/GRAPHIC.css" />
+    <title>SugarCheck</title>
+</head>
+<body>
+<header>
+    <div>
+        <a class="logo" href="#">SugarCheck</a>
+    </div>
+    <nav id="userNav">
+        <a href="login" class="action_btnlogin">Login</a>
+        <a href="registrazione" class="action_btnsignup">Registrati</a>
+    </nav>
+    <div class="toggle_btn"></div>
+    <i class="fa-solid fa-bars"></i>
+    <button class="start" type="button">Cosa vuoi mangiare oggi?</button>
+</header>
+
+<section id="hero">
+    <h1>Calcola subito la tua insulina!</h1>
+</section>
+<img src="/images/file.png" alt="bilancia" class="foto1" />
+<img src="/images/tastiera.png" alt="tastiera" class="foto2" />
+<img src="/images/tipa_che_mangia.png" alt="tipa" class="foto3" />
+<strong class="grassetto1">SCEGLI COSA MANGIARE</strong>
+<strong class="grassetto2">FORNISCICI I TUOI DATI</strong>
+<strong class="grassetto3">GODITI IL TUO CIBO</strong>
+<p class="scritta1">
+    Inserisci in un layout semplice ed intuitivo<br />
+    gli alimenti e le grammature del tuo pasto
+</p>
+<p class="scritta2">
+    Per poterti assistere al meglio, forniscici <br />
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    i tuoi valori glicemici <br />&nbsp;&nbsp;&nbsp;e il tuo rapporto
+    carboidrati-insulina
+</p>
+<p class="scritta3">Enjoy your meal, in un <br> modo semplice, e veloce!</p>
+
+<script>
+    document.addEventListener('DOMContentLoaded', (event) => {
+        const email = localStorage.getItem('email');
+        const userNav = document.getElementById('userNav');
+
+        if (email) {
+            userNav.innerHTML = `
+                <span>${email}</span>
+                <button onclick="logout()">Logout</button>
+            `;
+        } else {
+            userNav.innerHTML = `
+                <a href="login" class="action_btnlogin">Login</a>
+                <a href="registrazione" class="action_btnsignup">Registrati</a>
+            `;
+        }
+    });
+
+    function logout() {
+        localStorage.removeItem('email');
+        window.location.href = 'login.html';
+    }
+</script>
+
+<script>
+    const toggleBtn = document.querySelector(".toggle_btn");
+    const toggleBtnIcon = document.querySelector(".toggle_btn i");
+    const dropDownMenu = document.querySelector(".dropdown_menu");
+
+    toggleBtn.onclick = function () {
+        dropDownMenu.classList.toggle("open");
+        const isOpen = dropDownMenu.classList.contains("open");
+
+        toggleBtnIcon.classList = isOpen
+            ? "fa-solid fa-xmark"
+            : "fa-solid fa-bars";
+    };
+</script>
+</body>
+</html>

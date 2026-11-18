@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <!-- Collegamento al framework Bulma tramite CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.1/css/bulma.min.css">
+  <style>
+    /* Stili aggiuntivi */
+    body {
+      background-image: url('/static/images/Salute.jpeg'); /* Percorso relativo all'immagine */
+      background-size: cover;
+      background-position: center;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+    .custom-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+    .form-container {
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      background-color: rgba(0, 0, 0, 0.6); /* Sfondo semi-trasparente per contrasto */
+    }
+    .form-container .field {
+      margin-bottom: 1rem;
+    }
+    .form-container .label {
+      color: #fff; /* Colore del testo label */
+      font-weight: bold;
+    }
+    .form-container .input {
+      border: 1px solid #fff; /* Colore del bordo input */
+      background-color: rgba(255, 255, 255, 0.2); /* Sfondo input semi-trasparente */
+      color: #fff; /* Colore del testo input */
+    }
+    .form-container .input::placeholder {
+      color: #ddd; /* Colore del placeholder input */
+    }
+    .form-container .button-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .button-container .button {
+      width: 100%; /* Pulsante esteso al 100% */
+      background-color: #3273dc;
+      color: #fff;
+    }
+    .form-container .title {
+      color: #fff; /* Colore del testo titolo */
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="custom-container">
+    <div class="form-container">
+      <h1 class="title is-4 has-text-centered">LOGIN</h1>
+      <h2 class="subtitle has-text-centered"></h2>
+      <form action="/api/v1/login" method="post">
+        <div class="field">
+          <label class="label">Email</label>
+          <div class="control">
+            <input class="input" type="email" name="email" placeholder="Inserisci la tua email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label">Password</label>
+          <div class="control">
+            <input class="input" type="password" name="password" placeholder="Inserisci la tua password" required>
+          </div>
+        </div>
+        <div class="field is-grouped">
+          <div class="control">
+            <button type="submit" class="button is-link">Invia</button>
+          </div>
+          <div class="control">
+            <button type="reset" class="button is-link is-light">Cancella</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

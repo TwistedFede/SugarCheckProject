@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Impedisce lo scrolling della pagina */
+}
+body {
+  min-height: 100vh;
+  background-color: black;
+  background-image: url("/images/Salute.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.logo {
+  color: white;
+  font-size: 3em;
+  position: relative;
+  top: 15px;
+  left: 112px;
+}
+.logo:hover {
+  color: #de3964;
+}
+/*TASTO LOGIN*/
+.navbar .toggle_btnlogin {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+  padding-left: 200px;
+}
+/*TASTO SIGNUP*/
+.navbar .toggle_btnsignup {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+  padding-left: 200px;
+}
+/*TASTO LOGIN*/
+.action_btnlogin {
+  background-color: #de3964;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: scale 0.2 ease;
+  position: relative;
+  left: 1600px;
+  bottom: 20px;
+}
+/*TASTO SIGNUP*/
+.action_btnsignup {
+  background-color: #de3964;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: scale 0.2 ease;
+  position: relative;
+  left: 1700px;
+  bottom: 44px;
+  font-family: "Poppins";
+}
+.chart-container {
+  width: 300px; /* Larghezza ridotta */
+  height: 300px; /* Altezza ridotta */
+  margin: auto;
+}
+.spostare {
+  position: relative;
+  top: 100px;
+}
+.daje {
+  color: white;
+  position: relative;
+  top: 30px;
+  left: 825px;
+  font-size: 30px;
+}
+.roma {
+  color: white;
+  position: relative;
+  top: 45px;
+  left: 770px;
+  font-size: 20px;
+}
+.DAJE {
+  color: white;
+  position: relative;
+  top: 70px;
+  left: 660px;
+  font-size: 30px;
+}
+.AO {
+  color: white;
+  position: relative;
+  top: 85px;
+  left: 780px;
+  font-size: 20px;
+}
+.finito {
+  color: black;
+  font-size: 0.9rem;
+  font-family: "Poppins";
+  padding: 0.5em 1em;
+  margin: 0.25em;
+  border-radius: 1em;
+  border: none;
+  outline: none;
+  background: white;
+  cursor: pointer;
+  position: relative;
+  top: 130px;
+  left: 840px;
+}
+.finito:hover {
+  scale: 1.05;
+  color: #de3964;
+}

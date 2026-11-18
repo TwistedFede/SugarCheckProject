@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.1/css/bulma.min.css" />
+    <link rel="stylesheet" href="/css/GRAPHIC2.css" />
+    <title>Cosa vuoi mangiare?</title>
+</head>
+<body>
+<header>
+    <div><a class="logo" href="SugarCheckHTML">SugarCheck</a></div>
+    <nav id="userNav">
+        <a href="login" class="action_btnlogin">Login</a>
+        <a href="registrazione" class="action_btnsignup">Registrati</a>
+    </nav>
+	<div id="elemento" class="elemento1">
+    <div class="toggle_btn"></div>
+    <i class="fa-solid fa-bars"></i>
+    <p class="scritta1">Inserisci i tuoi alimenti</p>
+    <div class="input-field">
+        <input type="text" id="inputField" onkeyup="fetchSuggestions()" required spellcheck="false" />
+        <label>COSA VUOI MANGIARE?</label>
+    </div>
+    <div class="grammi">
+        <input type="text" id="grammiField" required spellcheck="false" />
+        <label>INSERISCI GRAMMI</label>
+    </div>
+    <div id="suggestions" class="suggestions"></div>
+    <button class="start" type="button" onclick="addItem()">Aggiungi</button>
+    <p class="scritta">Lista cibi inseriti</p>
+    <div class="bordo">
+        <ul id="checklist" class="checklist"></ul>
+    </div>
+    <a href="PAGINA3" class="finito" type="button" onclick="fadeOut()">Successivo</a>
+    <button class="finito2" onclick="calculateTotalCarbs()">Calcola Carboidrati Totali</button>
+    <button class="finito3" id="totalCarbs"></button>
+	<div>
+</header>
+<script>
+	function fadeOut() {
+		const elemento document.getElementByid('elemento1');
+		elemento.style.opacity=''
+		}
+    let selectedSuggestion = null;
+
+    async function fetchSuggestions() {
+        const query = document.getElementById("inputField").value;
+        if (query.length > 2) {
+            try {
+                const response = await fetch(`/api/v1/by-nomeProdotto/${query}`);
+                const suggestions = await response.json();
+                console.log('Suggerimenti ricevuti:', suggestions); // Log dei dati ricevuti
+                showData(suggestions);
+                displaySuggestions(suggestions);
+            } catch (error) {
+                console.error('Errore durante il fetch dei suggerimenti:', error);
+            }
+        } else {
+            clearSuggestions();
+        }
+    }
+
+    function displaySuggestions(suggestions) {
+        const suggestionsContainer = document.getElementById("suggestions");
+        suggestionsContainer.innerHTML = "";
+        const maxSuggestions = 6; // massimo numero di suggerimenti da mostrare
+        suggestions.slice(0, maxSuggestions).forEach((item) => {
+            const suggestionItem = document.createElement("div");
+            suggestionItem.className = "suggestion-item";
+            suggestionItem.textContent = `${item.nomeProdotto} (${item.marca}) ${item.carboidrati}`;
+            suggestionItem.onclick = () => selectSuggestion(item);
+            suggestionsContainer.appendChild(suggestionItem);
+        });
+    }
+
+    function clearSuggestions() {
+        document.getElementById("suggestions").innerHTML = "";
+    }
+
+    function selectSuggestion(item) {
+        selectedSuggestion = item;
+        document.getElementById("inputField").value = item.nomeProdotto;
+        clearSuggestions();
+    }
+
+    function showData(suggestions) {
+        //console.log(suggestions);
+    }
+
+    function addItem() {
+        const inputField = document.getElementById("inputField");
+        const grammiField = document.getElementById("grammiField");
+        const checklist = document.getElementById("checklist");
+        const itemText = inputField.value.trim();
+        const grammiText = grammiField.value.trim();
+
+        if (itemText !== "" && grammiText !== "" && selectedSuggestion) {
+            const carboidratiPer100g = selectedSuggestion.carboidrati;
+            const grammi = parseFloat(grammiText);
+
+            const grassiTotaliPer100g = selectedSuggestion.grassi;
+            const saleTotaliPer100g = selectedSuggestion.sale;
+            const proteineTotaliPer100g = selectedSuggestion.proteine;
+            const calorieTotaliPer100g = selectedSuggestion.calorie;
+			const carboidratiTotali = (carboidratiPer100g / 100) * grammi;
+            const grassiTotali = (grassiTotaliPer100g / 100) * grammi; 
+            const saleTotali = (saleTotaliPer100g / 100) * grammi;
+            const proteineTotali = (proteineTotaliPer100g / 100) * grammi;
+            const calorieTotali = (calorieTotaliPer100g / 100) * grammi;
+			const lung = 20;
+			const mioArray = new Array();
+			
+			
+			
+            const listItem = document.createElement("li");
+            listItem.className = "checklist-item";
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "check-item";
+            checkbox.checked = true; // Imposta la checkbox come selezionata
+            const span = document.createElement("span");
+			const lista = document.createElement("lista");
+			lista.style.display = "none";
+			lista.textContent = `${carboidratiTotali.toFixed(2)} - ${grassiTotali.toFixed(2)} - ${saleTotali.toFixed(2)} - ${proteineTotali.toFixed(2)} - ${calorieTotali.toFixed(2)}`;
+            span.textContent = `${itemText} - ${grammiText} grammi - ${carboidratiTotali.toFixed(2)} g di carboidrati - ${grassiTotali.toFixed(2)} g di grassi - ${saleTotali.toFixed(2)} g di sale - ${proteineTotali.toFixed(2)} g di proteine - ${calorieTotali.toFixed(2)} kcal`;
+            listItem.appendChild(checkbox);
+			listItem.appendChild(lista);
+            listItem.appendChild(span);
+			console.log(span)
+            checklist.appendChild(listItem);
+			console.log(listItem)
+            inputField.value = "";
+            grammiField.value = "";
+            selectedSuggestion = null;
+		   
+        } else {
+            alert("Per favore, compila sia il nome del prodotto che i grammi.");
+        }
+    }
+
+    function calculateTotalCarbs() {
+        const checklistItems = document.querySelectorAll("#checklist .checklist-item");
+        let totalCarbs = 0;
+		let totalProteine = 0;
+		let totalSale = 0;
+		let totalCalorie = 0;
+		let totalGrassi = 0;
+        checklistItems.forEach((item) => {
+            const checkbox = item.querySelector(".check-item");
+            if (checkbox.checked) {
+                const carbText = item.querySelector("lista").textContent;
+                const carbs = parseFloat(carbText.split("-")[0].trim().split(" ")[0]);
+				const grassi = parseFloat(carbText.split("-")[1].trim().split(" ")[0]);
+				const sale = parseFloat(carbText.split("-")[2].trim().split(" ")[0]);
+				const proteine = parseFloat(carbText.split("-")[3].trim().split(" ")[0]);
+				const calorie = parseFloat(carbText.split("-")[4].trim().split(" ")[0]);
+                totalCarbs += carbs;
+				totalProteine += proteine;
+				totalSale += sale;
+				totalCalorie += calorie;
+				totalGrassi += grassi;
+				console.log(grassi)
+            }
+			
+        }
+		);
+		//const listaa = Array();
+		/*for (let i = 0; i<20; i+5) {
+			listaa[i] = totalCarbs;
+			listaa[i+1] = totalProteine;
+			listaa[i+2] = totalSale;
+			listaa[i+3] = totalGrassi;
+			listaa[i+4] = totalCalorie;
+			
+		}*/
+        document.getElementById("totalCarbs").textContent = `tutto totali: ${totalCarbs.toFixed(2)} g`;
+        localStorage.setItem('listaa', listaa.toFixed(2)); // Salva il valore in localStorage
+
+    }
+	</script>
+</body>
+</html>

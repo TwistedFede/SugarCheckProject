@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.1/css/bulma.min.css"
+    />
+    <link rel="stylesheet" href="/css/DAJECSS.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Cosa vuoi mangiare?</title>
+    <style>
+      .fade-out {
+        opacity: 0;
+        transition: opacity 1s ease-out;
+      }
+      .fade-in {
+        opacity: 0;
+        transition: opacity 1s ease-in;
+      }
+      .fade-in.visible {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div><a class="logo" href="#">SugarCheck</a></div>
+      <a href="ciao" class="action_btnlogin">Login</a>
+      <div class="toggle_btnlogin"></div>
+      <a href="#" class="action_btnsignup">Registrati</a>
+      <div class="toggle_btnsignup"></div>
+      <div class="ciao1" id="ciao">
+        <p class="scritta1">Inserisci i tuoi alimenti</p>
+        <div class="input-field">
+          <input
+            type="text"
+            id="inputField"
+            onkeyup="fetchSuggestions()"
+            required
+            spellcheck="false"
+          />
+          <label>COSA VUOI MANGIARE?</label>
+        </div>
+        <div class="grammi">
+          <input type="text" id="grammiField" required spellcheck="false" />
+          <label>INSERISCI GRAMMI</label>
+        </div>
+        <div id="suggestions" class="suggestions"></div>
+        <button class="start" type="button" onclick="addItem()">
+          Aggiungi
+        </button>
+        <p class="scritta">Lista cibi inseriti</p>
+        <div class="bordo">
+          <ul id="checklist" class="checklist"></ul>
+        </div>
+        <div class="muovere">
+          <button
+            class="finito"
+            type="button"
+            onclick="removeAndShowNewContent()"
+          >
+            Successivo
+          </button>
+        </div>
+      </div>
+      <div id="newContent" class="fade-in" style="display: none">
+        <p class="p1">Inserisci il tuo rapporto carbo/insulina</p>
+        <p class="desc1">
+          Ogni quanti carboidrati devi assumere un'unità di insulina?
+        </p>
+        <p class="p2">Inserisci la tua glicemia attuale</p>
+        <p class="desc2">
+          Questo dato ci serve ad applicare il fattore di sensibilità
+          all'insulina
+        </p>
+        <div class="ins">
+          <input type="text" id="ins1" required spellcheck="false" />
+          <label>(gr)</label>
+        </div>
+        <div class="glic">
+          <input type="text" id="glic1" required spellcheck="false" />
+          <label>GLICEMIA</label>
+        </div>
+        <div class="muovere1">
+          <button class="risultati" type="button" onclick="showResults()">
+            Mostrami i Risultati
+          </button>
+        </div>
+      </div>
+      <div id="resultsContent" class="fade-in" style="display: none">
+        <p class="daje">Buon Appetito!</p>
+        <p id="resultOutput" class="roma"></p>
+        <p id="totalCalorie"class="DAJE"></p>
+        <p class="AO">Composizione nutrizionale totale</p>
+      <!--  <p id="totalCarbs"></p>-->
+        <div class="chart-container">
+          <canvas class="grandezza" id="myPieChart"></canvas>
+        </div>
+        <button class="finito" type="button">Torna alla Homepage</button>
+      </div>
+    </header>
+    <script>
+      /* GRAFICO */
+      // Definisci le variabili di dati
+      const labels = ["Carboidrati", "Proteine", "Grassi", "Sale"];
+      let data = [0, 0, 0, 0];
+
+      // Configura il grafico
+      const config = {
+        type: "pie",
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: "Totale grammi",
+              data: data,
+              backgroundColor: [
+                "rgba(255, 99, 132, 1)",
+                "rgba(54, 162, 235, 1)",
+                "rgba(255, 206, 86, 1)",
+                "rgba(75, 192, 192, 1)",
+                "rgba(153, 102, 255, 1)",
+                "rgba(255, 159, 64, 1)",
+              ],
+              borderColor: [
+                "rgba(255, 99, 132, 1)",
+                "rgba(54, 162, 235, 1)",
+                "rgba(255, 206, 86, 1)",
+                "rgba(75, 192, 192, 1)",
+                "rgba(153, 102, 255, 1)",
+                "rgba(255, 159, 64, 1)",
+              ],
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                // Personalizza il colore del testo
+                color: "white", // Nero con opacità 0.8
+                // Personalizza il font
+                font: {
+                  size: 14, // Dimensione del font
+                  family: "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif",
+                  style: "italic", // Stile del font (italic, oblique, normal)
+                },
+              },
+            },
+            tooltip: {
+              bodyFont: {
+                size: 12, // Dimensione del font del tooltip
+                family: "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif",
+                style: "normal",
+              },
+              titleFont: {
+                size: 14, // Dimensione del font del titolo del tooltip
+                family: "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif",
+                style: "bold",
+              },
+              titleColor: "white", // Colore del testo del titolo del tooltip
+              bodyColor: "white", // Colore del testo del corpo del tooltip
+            },
+          },
+        },
+      };
+
+      let myPieChart;
+
+      // Crea il grafico
+      window.onload = function () {
+        const ctx = document.getElementById("myPieChart").getContext("2d");
+        myPieChart = new Chart(ctx, config);
+      };
+    </script>
+    <script>
+      // Variabile globale per memorizzare la selezione dell'utente
+      let selectedSuggestion = null;
+
+      async function fetchSuggestions() {
+        const query = document.getElementById("inputField").value;
+        if (query.length > 1) {
+          const response = await fetch(`/api/v1/by-nomeProdotto/${query}`);
+          const suggestions = await response.json();
+          displaySuggestions(suggestions);
+        } else {
+          clearSuggestions();
+        }
+      }
+
+      function displaySuggestions(suggestions) {
+        const suggestionsContainer = document.getElementById("suggestions");
+        suggestionsContainer.innerHTML = "";
+        const maxSuggestions = 6;
+        suggestions.slice(0, maxSuggestions).forEach((item) => {
+          const suggestionItem = document.createElement("div");
+          suggestionItem.className = "suggestion-item";
+          suggestionItem.textContent = `${item.nomeProdotto} (${item.marca}) ${item.carboidrati}`;
+          suggestionItem.onclick = () => selectSuggestion(item);
+          suggestionsContainer.appendChild(suggestionItem);
+        });
+      }
+
+      function clearSuggestions() {
+        document.getElementById("suggestions").innerHTML = "";
+      }
+
+      function selectSuggestion(item) {
+        document.getElementById("inputField").value = item.nomeProdotto;
+        selectedSuggestion = item;
+        clearSuggestions();
+      }
+
+      function addItem() {
+        const inputField = document.getElementById("inputField");
+        const grammiField = document.getElementById("grammiField");
+        const checklist = document.getElementById("checklist");
+        const itemText = inputField.value.trim();
+        const grammiText = grammiField.value.trim();
+
+       
+
+ if (itemText !== "" && grammiText !== "" && selectedSuggestion) {
+          const carboidratiPer100g = selectedSuggestion.carboidrati;
+          const grammi = parseFloat(grammiText);
+          const grassiTotaliPer100g = selectedSuggestion.grassi;
+          const saleTotaliPer100g = selectedSuggestion.sale;
+          const proteineTotaliPer100g = selectedSuggestion.proteine;
+          const calorieTotaliPer100g = selectedSuggestion.calorie;
+          const carboidratiTotali = (carboidratiPer100g / 100) * grammi;
+          const grassiTotali = (grassiTotaliPer100g / 100) * grammi;
+          const saleTotali = (saleTotaliPer100g / 100) * grammi;
+          const proteineTotali = (proteineTotaliPer100g / 100) * grammi;
+          const calorieTotali = (calorieTotaliPer100g / 100) * grammi;
+          // checklist
+          const listItem = document.createElement("li");
+          listItem.className = "checklist-item";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "check-item";
+          checkbox.checked = true;
+          const lista = document.createElement("span");
+          const span = document.createElement("span");
+          lista.textContent = `${carboidratiTotali.toFixed(2)} - ${grassiTotali.toFixed(2)} - ${saleTotali.toFixed(2)} - ${proteineTotali.toFixed(2)} - ${calorieTotali.toFixed(2)}`;
+		  lista.style.display = 'none';
+          span.textContent = `${itemText} - ${grammiText} grammi`;
+          listItem.appendChild(lista);
+          listItem.appendChild(checkbox);
+          listItem.appendChild(span);
+          checklist.appendChild(listItem);
+          inputField.value = "";
+          grammiField.value = "";
+          selectedSuggestion = null;
+        } else {
+          alert("Per favore, compila sia il nome del prodotto che i grammi.");
+        }
+      }
+
+      function calculateTotalCarbs() {
+        const checklistItems = document.querySelectorAll("#checklist .checklist-item");
+        let totalCarbs = 0;
+        let totalProteine = 0;
+        let totalSale = 0;
+        let totalCalorie = 0;
+        let totalGrassi = 0;
+        checklistItems.forEach((item) => {
+          const checkbox = item.querySelector(".check-item");
+          if (checkbox.checked) {
+            const carbText = item.querySelector("span").textContent;
+            const carbs = parseFloat(carbText.split("-")[0].trim().split(" ")[0]);
+            const grassi = parseFloat(carbText.split("-")[1].trim().split(" ")[0]);
+            const sale = parseFloat(carbText.split("-")[2].trim().split(" ")[0]);
+            const proteine = parseFloat(carbText.split("-")[3].trim().split(" ")[0]);
+            const calorie = parseFloat(carbText.split("-")[4].trim().split(" ")[0]);
+            totalCarbs += carbs;
+            totalProteine += proteine;
+            totalSale += sale;
+            totalCalorie += calorie;
+            totalGrassi += grassi;
+           // console.log(grassi);
+          }
+        });
+		document.getElementById("totalCalorie").textContent = `Il tuo pasto è composta da ${totalCalorie.toFixed(0)} Kcal`;
+        document.getElementById("totalCarbs").textContent = `Carboidrati totali: ${totalCarbs.toFixed(2)} g`;
+
+        // Aggiorna i dati del grafico
+        updateChart(totalCarbs, totalProteine, totalGrassi, totalSale);
+
+        return totalCarbs; // restituisci il totale dei carboidrati
+      }
+
+      function updateChart(carbs, proteine, grassi, sale) {
+        myPieChart.data.datasets[0].data = [carbs, proteine, grassi, sale];
+        myPieChart.update();
+      }
+
+      function showResults() {
+        // Calcola i totali dei carboidrati
+        const totalCarbs = calculateTotalCarbs();
+        // Ottieni il valore di insulina dall'input
+        const insulina = parseFloat(document.getElementById("ins1").value);
+        // Calcola il risultato
+        const risultato = totalCarbs / insulina;
+        // Mostra il risultato nella pagina
+        document.getElementById("resultOutput").textContent = `Devi assumere ${risultato.toFixed(1)} unità di insulina`;
+
+        const newContent = document.getElementById("newContent");
+        newContent.classList.add("fade-out");
+        setTimeout(() => {
+          newContent.style.display = "none";
+          const resultsContent = document.getElementById("resultsContent");
+          resultsContent.style.display = "block";
+          setTimeout(() => {
+            resultsContent.classList.add("visible");
+          }, 10);
+        }, 1000);
+      }
+
+      function removeAndShowNewContent() {
+        const oldElement = document.getElementById("ciao");
+        oldElement.classList.add("fade-out");
+        setTimeout(() => {
+          oldElement.style.display = "none";
+          const newElement = document.getElementById("newContent");
+          newElement.style.display = "block";
+          setTimeout(() => {
+            newElement.classList.add("visible");
+          }, 10);
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>

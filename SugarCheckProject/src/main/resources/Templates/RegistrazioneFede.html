@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <title>Registrazione</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.1/css/bulma.min.css"
+    >
+</head>
+<body>
+<section class="section">
+  <h1 class="title">Registrazione</h1>
+  <h2 class="subtitle">
+    Venite da noi
+  </h2>
+  <form action="/api/v1/registrazione" method="post">
+    <div class="field">
+      <label class="label">Nome</label>
+      <div class="control">
+        <input class="input" type="text" name="nome" placeholder="" required>
+      </div>
+    </div>
+    
+    <div class="field">
+      <label class="label">Cognome</label>
+      <div class="control">
+        <input class="input" type="text" name="cognome" placeholder="" required>
+      </div>
+    </div>
+    
+    <div class="field">
+      <label class="label">Email</label>
+      <div class="control">
+        <input class="input" type="email" name="email" placeholder="" required>
+      </div>
+    </div>
+    
+    <div class="field">
+      <label class="label">Password</label>
+      <div class="control">
+        <input class="input" type="password" name="password" placeholder="" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Livello Insulina</label>
+      <div class="control">
+        <input class="input" type="number" step="any" name="livelloInsulina" placeholder="" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Livello Glicemico</label>
+      <div class="control">
+        <input class="input" type="number" step="any" name="livelloGlicemico" placeholder="" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Età</label>
+      <div class="control">
+        <input class="input" type="number" name="eta" placeholder="" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Genere</label>
+      <div class="control">
+        <div class="select">
+          <select name="genere" required>
+            <option value="">Seleziona il genere</option>
+            <option value="maschio">Maschio</option>
+            <option value="femmina">Femmina</option>
+            <option value="altro">Altro</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field is-grouped">
+      <div class="control">
+        <button class="button is-link">Invia</button>
+      </div>
+      <div class="control">
+        <button class="button is-link is-light" type="reset">Cancella</button>
+      </div>
+    </div>
+  </form>
+</section>
+</body>
+</html>

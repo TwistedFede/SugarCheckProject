@@ -1,0 +1,475 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Impedisce lo scrolling della pagina */
+}
+body {
+  min-height: 100vh;
+  background-color: black;
+  background-image: url("/images/Salute.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.logo {
+  color: white;
+  font-size: 3em;
+  position: relative;
+  top: 15px;
+  left: 112px;
+}
+.logo:hover {
+  color: #de3964;
+}
+/*TASTO LOGIN*/
+.navbar .toggle_btnlogin {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+  padding-left: 200px;
+}
+/*TASTO SIGNUP*/
+.navbar .toggle_btnsignup {
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+  padding-left: 200px;
+}
+/*TASTO LOGIN*/
+.action_btnlogin {
+  background-color: #de3964;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: scale 0.2 ease;
+  position: relative;
+  left: 1600px;
+  bottom: 20px;
+}
+/*TASTO SIGNUP*/
+.action_btnsignup {
+  background-color: #de3964;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: scale 0.2 ease;
+  position: relative;
+  left: 1700px;
+  bottom: 44px;
+  font-family: "Poppins";
+}
+/*TASTO INSERIRE*/
+.input-field {
+  position: relative;
+  top: 100px;
+  left: 590px;
+}
+.input-field input {
+  width: 350px;
+  height: 60px;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 15px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  font-family: "Poppins";
+}
+.input-field label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 19px;
+  pointer-events: none;
+  transition: 0.3s;
+  font-family: "Poppins";
+}
+input:focus {
+  border: 2px solid #de3964;
+}
+input:focus ~ label,
+input:valid ~ label {
+  top: 0;
+  left: 15px;
+  font-size: 16px;
+  padding: 0 2px;
+  border-radius: 5px;
+  background: #de3964;
+}
+/*inserisci grammi*/
+.grammi {
+  position: relative;
+  top: 40px;
+  left: 960px;
+}
+.grammi input {
+  width: 200px;
+  height: 60px;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 15px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  font-family: "Poppins";
+}
+.grammi label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 19px;
+  pointer-events: none;
+  transition: 0.3s;
+  font-family: "Poppins";
+}
+.grammi:focus {
+  border: 2px solid #de3964;
+}
+.grammi:focus ~ label,
+.grammi:valid ~ label {
+  top: 0;
+  left: 15px;
+  font-size: 16px;
+  padding: 0 2px;
+  border-radius: 5px;
+  background: #de3964;
+}
+/*tasto aggiungi*/
+.start {
+  color: black;
+  font-size: 0.9rem;
+  font-family: "Poppins";
+  padding: 0.5em 1em;
+  margin: 0.25em;
+  border-radius: 1em;
+  border: none;
+  outline: none;
+  background: white;
+  cursor: pointer;
+  position: relative;
+  top: 55px;
+  left: 1060px;
+}
+.start:hover {
+  scale: 1.05;
+  color: #de3964;
+}
+/*tasto ho finito*/
+.finito {
+  color: black;
+  font-size: 0.9rem;
+  font-family: "Poppins";
+  padding: 0.5em 1em;
+  margin: 0.25em;
+  border-radius: 1em;
+  border: none;
+  outline: none;
+  background: white;
+  cursor: pointer;
+  position: absolute;
+  top: 150px;
+  left: 200px;
+}
+.finito:hover {
+  scale: 1.05;
+  color: #de3964;
+}
+.muovere {
+  position: absolute;
+  top: 440px;
+  left: 208px;
+}
+.ciao1 {
+  position: relative;
+}
+.muovere1 {
+  position: absolute;
+  top: 400px;
+  left: -47px;
+}
+.muovere2 {
+  position: absolute;
+  top: 400px;
+  left: 0px;
+}
+/* Stile aggiuntivo per i suggerimenti e la checklist */
+#suggestions {
+  color: #de3964;
+  position: absolute;
+  top: 205px; /* Altezza della barra di inserimento + margine */
+  left: 590px;
+  width: 350px; /* Stessa larghezza della barra di inserimento */
+  border: none;
+  border-radius: 5px;
+  max-height: 360px;
+  overflow-y: auto;
+  z-index: 10;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.5); /* Bianco con opacità del 90% */
+}
+.suggestion-item {
+  padding: 10px;
+  cursor: pointer;
+}
+.suggestion-item:hover {
+  background-color: #f0f0f0;
+}
+ul {
+  position: relative;
+  padding: 0;
+  top: 20px;
+  left: 20px;
+  color: white;
+}
+.checklist-item {
+  border-bottom: none;
+}
+.checklist-item span {
+  margin-left: 10px;
+  position: relative;
+  bottom: 4px;
+}
+.check-item {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+/*BORDO CHECKLIST*/
+.bordo {
+  border: white;
+  border-radius: 10px;
+  border-style: solid;
+  height: 200px;
+  width: 580px;
+  position: relative;
+  top: 90px;
+  left: 580px;
+}
+.scritta {
+  color: white;
+  position: relative;
+  font-size: 30px;
+  top: 70px;
+  left: 583px;
+}
+.scritta1 {
+  color: white;
+  position: relative;
+  font-size: 30px;
+  top: 70px;
+  left: 583px;
+}
+/*inserisci insulina*/
+.glic {
+  position: relative;
+  top: 215px;
+  left: 830px;
+}
+.glic input {
+  width: 200px;
+  height: 60px;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 15px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  font-family: "Poppins";
+}
+.glic label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 19px;
+  pointer-events: none;
+  transition: 0.3s;
+  font-family: "Poppins";
+}
+.glic:focus {
+  border: 2px solid #de3964;
+}
+.glic:focus ~ label,
+.glic:valid ~ label {
+  top: 0;
+  left: 15px;
+  font-size: 16px;
+  padding: 0 2px;
+  border-radius: 5px;
+  background: #de3964;
+}
+/*TASTO INSERIRE*/
+.ins {
+  position: relative;
+  top: 80px;
+  left: 760px;
+}
+.ins input {
+  width: 350px;
+  height: 60px;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 15px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  font-family: "Poppins";
+}
+.ins label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 19px;
+  pointer-events: none;
+  transition: 0.3s;
+  font-family: "Poppins";
+}
+ins:focus {
+  border: 2px solid #de3964;
+}
+ins:focus ~ label,
+ins:valid ~ label {
+  top: 0;
+  left: 15px;
+  font-size: 16px;
+  padding: 0 2px;
+  border-radius: 5px;
+  background: #de3964;
+}
+.p1 {
+  position: relative;
+  color: white;
+  font-size: 30px;
+  top: 140px;
+  left: 670px;
+}
+.p2 {
+  position: relative;
+  color: white;
+  font-size: 30px;
+  top: 250px;
+  left: 700px;
+}
+.desc1 {
+  position: relative;
+  color: white;
+  font-size: 20px;
+  top: 140px;
+  left: 655px;
+}
+.desc2 {
+  position: relative;
+  color: white;
+  font-size: 20px;
+  top: 260px;
+  left: 600px;
+}
+/*tasto vai avanti pagiona 3*/
+.risultati {
+  color: black;
+  font-size: 0.9rem;
+  font-family: "Poppins";
+  padding: 0.5em 1em;
+  margin: 0.25em;
+  border-radius: 1em;
+  border: none;
+  outline: none;
+  background: white;
+  cursor: pointer;
+  position: relative;
+  top: 240px;
+  left: 890px;
+}
+.risultati:hover {
+  scale: 1.05;
+  color: #de3964;
+}
+.chart-container {
+  width: 400px; /* Larghezza ridotta */
+  height: 400px; /* Altezza ridotta */
+  margin: auto;
+  position: relative;
+  top: 80px;
+}
+.spostare {
+  position: relative;
+  top: 100px;
+}
+.daje {
+  color: white;
+  position: relative;
+  top: 30px;
+  left: 825px;
+  font-size: 30px;
+}
+.roma {
+  color: white;
+  position: relative;
+  top: 45px;
+  left: 770px;
+  font-size: 20px;
+}
+.DAJE {
+  color: white;
+  position: relative;
+  top: 70px;
+  left: 660px;
+  font-size: 30px;
+}
+.AO {
+  color: white;
+  position: relative;
+  top: 85px;
+  left: 780px;
+  font-size: 20px;
+}
+.finito {
+  color: black;
+  font-size: 0.9rem;
+  font-family: "Poppins";
+  padding: 0.5em 1em;
+  margin: 0.25em;
+  border-radius: 1em;
+  border: none;
+  outline: none;
+  background: white;
+  cursor: pointer;
+  position: relative;
+  top: 130px;
+  left: 840px;
+}
+.finito:hover {
+  scale: 1.05;
+  color: #de3964;
+}

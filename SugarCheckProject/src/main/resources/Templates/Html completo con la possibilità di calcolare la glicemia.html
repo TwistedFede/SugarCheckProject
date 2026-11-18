@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricerca Alimenti</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.1/css/bulma.min.css">
+    <script>
+        let selectedAlimenti = []; // Array per mantenere gli alimenti selezionati
+        let glicemiaUtente = 0; // Variabile per memorizzare la glicemia dell'utente
+
+        async function searchAlimenti(event) {
+            event.preventDefault();
+            const nomeProdotto = document.getElementById('nomeProdotto').value;
+            const response = await fetch(`/api/v1/by-nomeProdotto/${nomeProdotto}`);
+            if (response.ok) {
+                const alimenti = await response.json();
+                populateTable(alimenti);
+            } else {
+                alert('Errore nella ricerca degli alimenti');
+            }
+        }
+
+        async function getGlicemiaUtente(id) {
+            const response = await fetch(`/api/v1/utente/${id}/glicemia`);
+            if (response.ok) {
+                glicemiaUtente = await response.json();
+                document.getElementById('glicemiaUtente').innerText = `Glicemia Utente: ${glicemiaUtente}`;
+            } else {
+                alert('Errore nel recupero della glicemia dell\'utente');
+            }
+        }
+
+        function populateTable(alimenti) {
+            const tableBody = document.getElementById('alimentiTableBody');
+            tableBody.innerHTML = '';
+            alimenti.forEach(alimento => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${alimento.codiceAlimenti}</td>
+                    <td>${alimento.nomeProdotto}</td>
+                    <td>${alimento.marca}</td>
+                    <td>${alimento.calorie}</td>
+                    <td>${alimento.grassi}</td>
+                    <td>${alimento.carboidrati}</td>
+                    <td>${alimento.zucchero}</td>
+                    <td>${alimento.fibre}</td>
+                    <td>${alimento.proteine}</td>
+                    <td>${alimento.sale}</td>
+                    <td><input type="checkbox" name="selectedAlimenti" value="${alimento.codiceAlimenti}" data-alimento='${JSON.stringify(alimento)}'></td>
+                `;
+                tableBody.appendChild(row);
+
+                // Se l'alimento è già stato selezionato, segna la checkbox come selezionata
+                if (selectedAlimenti.includes(alimento.codiceAlimenti)) {
+                    row.querySelector('input[type="checkbox"]').checked = true;
+                }
+            });
+        }
+
+        function calculateSum() {
+            const checkboxes = document.querySelectorAll('input[name="selectedAlimenti"]:checked');
+            let sumCarboidrati = 0;
+
+            checkboxes.forEach(checkbox => {
+                const alimento = JSON.parse(checkbox.getAttribute('data-alimento'));
+                sumCarboidrati += alimento.carboidrati;
+            });
+
+            // Calcolo incrociato con la glicemia dell'utente
+            const carboidratiConGlicemia = sumCarbo idrati / glicemiaUtente;
+
+            document.getElementById('result').innerText = `Somma dei carboidrati: ${sumCarboidrati}, Carboidrati con glicemia: ${carboidratiConGlicemia.toFixed(2)}`;
+        }
+
+        function editSelectedAlimento() {
+            const checkboxes = document.querySelectorAll('input[name="selectedAlimenti"]:checked');
+            if (checkboxes.length !== 1) {
+                alert('Seleziona esattamente un alimento da modificare');
+                return;
+            }
+            const alimento = JSON.parse(checkboxes[0].getAttribute('data-alimento'));
+            document.getElementById('editCodiceAlimenti').value = alimento.codiceAlimenti;
+            document.getElementById('editNomeProdotto').value = alimento.nomeProdotto;
+            document.getElementById('editMarca').value = alimento.marca;
+            document.getElementById('editCalorie').value = alimento.calorie;
+            document.getElementById('editGrassi').value = alimento.grassi;
+            document.getElementById('editCarboidrati').value = alimento.carboidrati;
+            document.getElementById('editZucchero').value = alimento.zucchero;
+            document.getElementById('editFibre').value = alimento.fibre;
+            document.getElementById('editProteine').value = alimento.proteine;
+            document.getElementById('editSale').value = alimento.sale;
+        }
+
+        async function updateAlimento(event) {
+            event.preventDefault();
+            const id = document.getElementById('editCodiceAlimenti').value;
+            const alimento = {
+                codiceAlimenti: id,
+                nomeProdotto: document.getElementById('editNomeProdotto').value,
+                marca: document.getElementById('editMarca').value,
+                calorie: document.getElementById('editCalorie').value,
+                grassi: document.getElementById('editGrassi').value,
+                carboidrati: document.getElementById('editCarboidrati').value,
+                zucchero: document.getElementById('editZucchero').value,
+                fibre: document.getElementById('editFibre').value,
+                proteine: document.getElementById('editProteine').value,
+                sale: document.getElementById('editSale').value,
+            };
+
+            const response = await fetch(`/api/v1/Alimenti/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(alimento)
+            });
+
+            if (response.ok) {
+                alert('Alimento aggiornato con successo');
+                searchAlimenti(event); // Ricarica la tabella
+            } else {
+                alert('Errore nell\'aggiornamento dell\'alimento');
+            }
+        }
+
+        async function addAlimento(event) {
+            event.preventDefault();
+            const alimento = {
+                nomeProdotto: document.getElementById('addNomeProdotto').value,
+                marca: document.getElementById('addMarca').value,
+                calorie: document.getElementById('addCalorie').value,
+                grassi: document.getElementById('addGrassi').value,
+                carboidrati: document.getElementById('addCarboidrati').value,
+                zucchero: document.getElementById('addZucchero').value,
+                fibre: document.getElementById('addFibre').value,
+                proteine: document.getElementById('addProteine').value,
+                sale: document.getElementById('addSale').value,
+            };
+
+            const response = await fetch(`/api/v1/Alimenti`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(alimento)
+            });
+
+            if (response.ok) {
+                alert('Alimento aggiunto con successo');
+                searchAlimenti(event); // Ricarica la tabella
+            } else {
+                alert('Errore nell\'aggiunta dell\'alimento');
+            }
+        }
+
+        function addToSelection(id) {
+            selectedAlimenti.push(id);
+        }
+
+        function removeFromSelection(id) {
+            const index = selectedAlimenti.indexOf(id);
+            if (index !== -1) {
+                selectedAlimenti.splice(index, 1);
+            }
+        }
+
+        window.onload = function() {
+            const checkboxes = document.querySelectorAll('input[name="selectedAlimenti"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const id = parseInt(this.value);
+                    if (this.checked) {
+                        addToSelection(id);
+                    } else {
+                        removeFromSelection(id);
+                    }
+                });
+            });
+
+            // Esempio: Recupero della glicemia dell'utente con ID 1 (da modificare in base alla tua logica di gestione utenti)
+            getGlicemiaUtente(1);
+        };
+    </script>
+</head>
+<body>
+    <header>
+        <h1 class="title has-text-centered">Ricerca Alimenti</h1>
+    </header>
+    <main class="section">
+        <form onsubmit="searchAlimenti(event)" class="box">
+            <div class="field">
+                <label for="nomeProdotto" class="label">Nome Prodotto:</label>
+                <div class="control">
+                    <input type="text" id="nomeProdotto" name="nomeProdotto" class="input" required>
+                </div>
+            </div>
+            <div class="control">
+                <button type="submit" class="button is-primary">Cerca</button>
+            </div>
+        </form>
+
+        <table class="table is-striped is-fullwidth">
+            <thead>
+                <tr>
+                    <th>Codice</th>
+                    <th>Nome Prodotto</th>
+                    <th>Marca</th>
+                    <th>Calorie</th>
+                    <th>Grassi</th>
+                    <th>Carboidrati</th>
+                    <th>Zucchero</th>
+                    <th>Fibre</th>
+                    <th>Proteine</th>
+                    <th>Sale</th>
+                    <th>Seleziona</th>
+                </tr>
+            </thead>
+            <tbody id="alimentiTableBody">
+                <!-- I risultati della ricerca saranno inseriti qui -->
+            </tbody>
+        </table>
+        <button class="button is-info" onclick="calculateSum()">Calcola la somma dei carboidrati</button>
+        <p id="result" class="notification is-primary">Somma dei carboidrati: 0, Carboidrati con glicemia: 0</p>
+
+        <button class="button is-warning" onclick="editSelectedAlimento()">Modifica alimento selezionato</button>
+
+        <form onsubmit="updateAlimento(event)" class="box">
+            <h2 class="title">Modifica Alimento</h2>
+            <input type="hidden" id="editCodiceAlimenti">
+            <div class="field">
+                <label for="editNomeProdotto" class="label">Nome Prodotto:</label>
+                <div class="control">
+                    <input type="text" id="editNomeProdotto" name="nomeProdotto" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="editMarca" class="label">Marca:</label>
+                <div class="control">
+                    <input type="text" id="editMarca" name="marca" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="editCalorie" class="label">Calorie:</label>
+                <div class="control">
+                    <input type="number" id="editCalorie" name="calorie" step="0.01" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="editGrassi" class="label">Grassi:</label>
+                <div class="control">
+                    <input type="number" id="editGrassi" name="grassi" step="0.01" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="editCarboidrati" class="label">Carboidrati:</label>
+                <div class="control">
+                    <input type="number" id="editCarboidrati" name="carboidrati" step="0.01" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="editZucchero" class="label">Zucchero:</label>
+                <div class="control">
+                    <input type="number" id="editZucchero" name="zucchero" step="0.01" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="editFibre" class="label">Fibre:</label>
+                <div class="control">
+                    <input type="number" id="editFibre" name="fibre" step="0.01" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="editProteine" class="label">Proteine:</label>
+                <div class="control">
+                    <input type="number" id="editProteine" name="proteine" step="0.01" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="editSale" class="label">Sale:</label>
+                <div class="control">
+                    <input type="number" id="editSale" name="sale" step="0.01" class="input" required>
+                </div>
+            </div>
+            <div class="control">
+                <button type="submit" class="button is-success">Aggiorna Alimento</button>
+            </div>
+        </form>
+        <p id="glicemiaUtente" class="notification is-info">Glicemia Utente: 0</p>
+
+        <form onsubmit="addAlimento(event)" class="box">
+            <h2 class="title">Aggiungi Nuovo Alimento</h2>
+            <div class="field">
+                <label for="addNomeProdotto" class="label">Nome Prodotto:</label>
+                <div class="control">
+                    <input type="text" id="addNomeProdotto" name="nomeProdotto" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="addMarca" class="label">Marca:</label>
+                <div class="control">
+                    <input type="text" id="addMarca" name="marca" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="addCalorie" class="label">Calorie:</label>
+                <div class="control">
+                    <input type="number" id="addCalorie" name="calorie" step="0.001" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="addGrassi" class="label">Grassi:</label>
+                <div class="control">
+                    <input type="number" id="addGrassi" name="grassi" step="0.001" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="addCarboidrati" class="label">Carboidrati:</label>
+                <div class="control">
+                    <input type="number" id="addCarboidrati" name="carboidrati" step="0.001" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="addZucchero" class="label">Zucchero:</label>
+                <div class="control">
+                    <input type="number" id="addZucchero" name="zucchero" step="0.001" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="addFibre" class="label">Fibre:</label>
+                <div class="control">
+                    <input type="number" id="addFibre" name="fibre" step="0.001" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="addProteine" class="label">Proteine:</label>
+                <div class="control">
+                    <input type="number" id="addProteine" name="proteine" step="0.001" class="input" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="addSale" class="label">Sale:</label>
+                <div class="control">
+                    <input type="number" id="addSale" name="sale" step="0.001" class="input" required>
+                </div>
+            </div>
+            <div class="control">
+                <button type="submit" class="button is-primary">Aggiungi Alimento</button>
+            </div>
+        </form>
+    </main>
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <p>Footer della pagina</p>
+        </div>
+    </footer>
+</body>
+</html>
